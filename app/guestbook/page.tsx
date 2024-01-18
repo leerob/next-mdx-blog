@@ -3,11 +3,16 @@ import { getGuestbookEntries } from 'app/db/queries';
 import { SignIn, SignOut } from './buttons';
 import { Suspense } from 'react';
 import Form from './form';
+import dynamic from 'next/dynamic';
+
 
 export const metadata = {
   title: 'Guestbook',
   description: 'Sign my guestbook and leave your mark.',
 };
+const RunScriptButton = dynamic(() => import('../components/RunScriptButton'), {
+  ssr: false, // This will disable server-side rendering for RunScriptButton
+});
 
 export default function GuestbookPage() {
   return (
@@ -18,6 +23,7 @@ export default function GuestbookPage() {
       <Suspense>
         <GuestbookForm />
         <GuestbookEntries />
+        <RunScriptButton />
       </Suspense>
     </section>
   );

@@ -2,7 +2,6 @@ import { auth } from 'app/auth';
 import { getGuestbookEntries } from 'app/db/queries';
 import { redirect } from 'next/navigation';
 import Form from './form';
-
 export const metadata = {
   title: 'Admin',
 };

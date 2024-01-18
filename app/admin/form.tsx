@@ -21,7 +21,7 @@ export default function Form({ entries }) {
     };
     const keyUpHandler = ({ key }) => {
       if (key === 'Shift') {
-        setIsShiftKeyPressed(false);
+        setIsShiftKeyPressed(false); 
       }
       if (key === 'Meta' || key === 'Control') {
         setIsCommandKeyPressed(false);
