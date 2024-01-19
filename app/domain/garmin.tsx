@@ -1,12 +1,36 @@
-interface SummarizedDiveInfo { weight: null | number; weightUnit: null | string; visibility: null | number; visibilityUnit: null | string; surfaceCondition: null | string; current: null | string; waterType: null | string; waterDensity: null | number; summarizedDiveGases: null | any; totalSurfaceTime: null | number; }
+interface SummarizedDiveInfo { weight: null | number; weightUnit: null | string; visibility: null | number; visibilityUnit: null | string; surfaceCondition: null | string; current: null | string; waterType: null | string; waterDensity: null | number; summarizedDiveGases: null | any[]; totalSurfaceTime: null | number; }
 
 interface Privacy { typeId: null | number; typeKey: null | string; }
 
 interface EventType { typeId: null | number; typeKey: null | string; sortOrder: null | number; }
 
 interface ActivityType { typeId: null | number; typeKey: null | string; parentTypeId: null | number; isHidden: null | boolean; trimmable: null | boolean; restricted: null | boolean; }
+interface SplitSummary {
+    noOfSplits: number | null;
+    maxGradeValue: number | null;
+    totalAscent: number | null;
+    duration: number;
+    splitType: string;
+    numClimbSends: number;
+    maxElevationGain: number | null;
+    averageElevationGain: number | null;
+    maxDistance: number;
+    distance: number;
+    averageSpeed: number;
+    maxSpeed: number | null;
+    mode: string | null;
+    numFalls: number;
+    avgStress: number | null;
+    avgStressWin: number | null;
+    avgStressLoss: number | null;
+    avgStressDraw: number | null;
+    gamesWon: number | null;
+    gamesNotWon: number | null;
+    gamesAverageWon: number | null;
+    elevationLoss: number | null;
+  }
 
-interface Activity {
+interface GarminActivity {
     activityId: null | number;
     activityName: null | string;
     description: null | string;
@@ -174,7 +198,7 @@ interface Activity {
     maxStress: null | number;
     aerobicTrainingEffectMessage: null | string;
     anaerobicTrainingEffectMessage: null | string;
-    splitSummaries: null | any[];
+    splitSummaries: null | SplitSummary[];
     hasSplits: null | boolean;
     moderateIntensityMinutes: null | number;
     vigorousIntensityMinutes: null | number;
@@ -203,3 +227,5 @@ interface Activity {
     decoDive: null | boolean;
     parent: null | boolean;
 }
+
+export default GarminActivity;
