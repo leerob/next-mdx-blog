@@ -20,7 +20,7 @@
     "geist": "1.1.0",
     "next": "14.0.5-canary.23",
     "next-auth": "5.0.0-beta.3",
-    "next-mdx-remote": "^4.4.1",
+    "next-mdx-remote": "^6.0.0",
     "postcss": "^8.4.31",
     "postgres": "^3.4.3",
     "react": "18.2.0",
