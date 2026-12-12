@@ -9,17 +9,17 @@ import { PreloadResources } from './preload';
 import { SandpackCSS } from './blog/[slug]/sandpack';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://leerob.io'),
+  metadataBase: new URL('https://suhas-hoysala.github.io'),
   title: {
-    default: 'Lee Robinson',
-    template: '%s | Lee Robinson',
+    default: 'Suhas Hoysala',
+    template: '%s | Suhas Hoysala',
   },
-  description: 'Developer, writer, and creator.',
+  description: 'Personal writing and projects by Suhas Hoysala.',
   openGraph: {
-    title: 'Lee Robinson',
-    description: 'Developer, writer, and creator.',
-    url: 'https://leerob.io',
-    siteName: 'Lee Robinson',
+    title: 'Suhas Hoysala',
+    description: 'Personal writing and projects by Suhas Hoysala.',
+    url: 'https://suhas-hoysala.github.io',
+    siteName: 'Suhas Hoysala',
     locale: 'en_US',
     type: 'website',
   },
@@ -35,12 +35,8 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: 'Lee Robinson',
+    title: 'Suhas Hoysala',
     card: 'summary_large_image',
-  },
-  verification: {
-    google: 'eZSdmzAXlLkKhNJzfgwDqWORghxnJ8qR9_CHdAh5-xw',
-    yandex: '14d2e73487fa6c71',
   },
 };
 

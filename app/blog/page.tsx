@@ -1,53 +1,56 @@
 import Link from 'next/link';
-import { Suspense } from 'react';
-import ViewCounter from './view-counter';
-import { getViewsCount } from 'app/db/queries';
-import { getBlogPosts } from 'app/db/blog';
+import { getBlogCollections } from 'app/db/blog';
 
 export const metadata = {
-  title: 'Blog',
-  description: 'Read my thoughts on software development, design, and more.',
+  title: 'Blogs',
+  description: 'Writing by topic from Suhas Hoysala.',
 };
 
 export default function BlogPage() {
-  let allBlogs = getBlogPosts();
+  let collections = getBlogCollections();
 
   return (
-    <section>
-      <h1 className="font-medium text-2xl mb-8 tracking-tighter">
-        read my blog
-      </h1>
-      {allBlogs
-        .sort((a, b) => {
-          if (
-            new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt)
-          ) {
-            return -1;
-          }
-          return 1;
-        })
-        .map((post) => (
-          <Link
-            key={post.slug}
-            className="flex flex-col space-y-1 mb-4"
-            href={`/blog/${post.slug}`}
-          >
-            <div className="w-full flex flex-col">
-              <p className="text-neutral-900 dark:text-neutral-100 tracking-tight">
-                {post.metadata.title}
+    <section className="space-y-8">
+      <div>
+        <h1 className="font-medium text-2xl tracking-tighter">blogs</h1>
+        <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+          Separate collections for different topics.
+        </p>
+      </div>
+      {collections.length === 0 ? (
+        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+          No posts yet. Add an MDX post inside a folder under{' '}
+          <code>content/</code> to create your first blog.
+        </p>
+      ) : (
+        <div className="space-y-5">
+          {collections.map((collection) => (
+            <Link
+              key={collection.slug}
+              href={`/blogs/${collection.slug}`}
+              className="block rounded-lg border border-neutral-200 dark:border-neutral-800 p-4 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-900"
+            >
+              <div className="flex items-baseline justify-between gap-4">
+                <h2 className="font-medium tracking-tight">
+                  {collection.title}
+                </h2>
+                <span className="text-xs text-neutral-500">
+                  {collection.posts.length}{' '}
+                  {collection.posts.length === 1 ? 'post' : 'posts'}
+                </span>
+              </div>
+              {collection.description && (
+                <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+                  {collection.description}
+                </p>
+              )}
+              <p className="mt-3 text-xs text-neutral-500">
+                Latest: {collection.posts[0].metadata.title}
               </p>
-              <Suspense fallback={<p className="h-6" />}>
-                <Views slug={post.slug} />
-              </Suspense>
-            </div>
-          </Link>
-        ))}
+            </Link>
+          ))}
+        </div>
+      )}
     </section>
   );
-}
-
-async function Views({ slug }: { slug: string }) {
-  let views = await getViewsCount();
-
-  return <ViewCounter allViews={views} slug={slug} />;
 }

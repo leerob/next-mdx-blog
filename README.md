@@ -1,57 +1,59 @@
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fleerob%2Fleerob.io)
+# Suhas Hoysala
 
-# leerob.io
+A personal site for writing, software, and experiments. Built with Next.js, MDX,
+and Tailwind CSS.
 
-- **Framework**: [Next.js](https://nextjs.org/)
-- **Database**: [Postgres](https://vercel.com/postgres)
-- **Authentication**: [NextAuth.js](https://next-auth.js.org)
-- **Deployment**: [Vercel](https://vercel.com)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com)
-- **Analytics**: [Vercel Analytics](https://vercel.com/analytics)
-
-## Running Locally
-
-This application requires Node.js v18.17+.
+## Run locally
 
 ```bash
-git clone https://github.com/leerob/leerob.io.git
-cd leerob.io
 bun install
-bun run setup # Remove all of my personal information
 bun dev
 ```
 
-Create a `.env.local` file similar to [`.env.example`](https://github.com/leerob/leerob.io/blob/main/.env.example).
+Open [http://localhost:3000](http://localhost:3000). Copy `.env.example` to
+`.env.local` if you want to use the database-backed guestbook or authentication.
+The site and blog content can be developed without adding environment variables.
 
-## Database Schema
+## Add a blog or post
 
-```sql
-CREATE TABLE redirects (
-  id SERIAL PRIMARY KEY,
-  source VARCHAR(255) NOT NULL,
-  destination VARCHAR(255) NOT NULL,
-  permanent BOOLEAN NOT NULL
-);
+Each first-level folder inside `content/` is a blog. Add an MDX file inside it
+for each post:
 
-CREATE TABLE guestbook (
-  id SERIAL PRIMARY KEY,
-  email VARCHAR(255) NOT NULL,
-  body TEXT NOT NULL,
-  created_by VARCHAR(255) NOT NULL,
-  created_at TIMESTAMP NOT NULL,
-  updated_at TIMESTAMP
-);
-
-CREATE TABLE views (
-  slug VARCHAR(255) PRIMARY KEY,
-  count INT NOT NULL
-);
+```text
+content/
+  field-notes/
+    first-post.mdx
+  software/
+    another-post.mdx
 ```
 
-## License
+Every post needs frontmatter with a title, publication date, and short summary:
 
-1. You are free to use this code as inspiration.
-2. Please do not copy it directly.
-3. Crediting the author is appreciated.
+```mdx
+---
+title: "A first post"
+publishedAt: "2026-12-12"
+summary: "A short introduction to this post."
+blogTitle: "Field Notes"
+blogDescription: "Observations and ideas from day to day."
+---
 
-Please remove all of my personal information (blog posts, images, etc.) by running `bun run setup`.
+Write the post here using Markdown and MDX.
+```
+
+`blogTitle` and `blogDescription` are optional; without them, the blog name is
+generated from its folder name. Add more posts to that folder, or create another
+folder to start a new blog. Post filenames become their URL slugs at
+`/blog/{filename}`; keep filenames unique across all blog folders. Blogs are
+listed at `/blog`, with each collection at `/blogs/{folder-name}`.
+
+Existing MDX features, including custom components, remain available in posts.
+The production build no longer runs a setup script that deletes content.
+
+## Optional guestbook configuration
+
+The guestbook and admin page require the corresponding database and GitHub OAuth
+settings in `.env.local`. Set `SITE_OWNER_EMAIL` to the GitHub account email
+allowed to administer the guestbook. To enable guestbook email notifications,
+also set `GUESTBOOK_FROM_EMAIL` to a sender address verified with Resend and
+provide `RESEND_SECRET`.

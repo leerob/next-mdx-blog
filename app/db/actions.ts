@@ -6,6 +6,10 @@ import { sql } from './postgres';
 import { revalidatePath, unstable_noStore as noStore } from 'next/cache';
 
 export async function increment(slug: string) {
+  if (!process.env.POSTGRES_URL) {
+    return;
+  }
+
   noStore();
   await sql`
     INSERT INTO views (slug, count)
@@ -28,9 +32,14 @@ export async function saveGuestbookEntry(formData: FormData) {
   let session = await getSession();
   let email = session.user?.email as string;
   let created_by = session.user?.name as string;
+  let ownerEmail = process.env.SITE_OWNER_EMAIL;
+  let fromEmail = process.env.GUESTBOOK_FROM_EMAIL;
 
   if (!session.user) {
     throw new Error('Unauthorized');
+  }
+  if (!ownerEmail || !fromEmail || !process.env.RESEND_SECRET) {
+    throw new Error('Guestbook email notifications are not configured.');
   }
 
   let entry = formData.get('entry')?.toString() || '';
@@ -50,8 +59,8 @@ export async function saveGuestbookEntry(formData: FormData) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      from: 'guestbook@leerob.io',
-      to: 'me@leerob.io',
+      from: fromEmail,
+      to: ownerEmail,
       subject: 'New Guestbook Entry',
       html: `<p>Email: ${email}</p><p>Message: ${body}</p>`,
     }),
@@ -65,7 +74,7 @@ export async function deleteGuestbookEntries(selectedEntries: string[]) {
   let session = await getSession();
   let email = session.user?.email as string;
 
-  if (email !== 'me@leerob.io') {
+  if (!process.env.SITE_OWNER_EMAIL || email !== process.env.SITE_OWNER_EMAIL) {
     throw new Error('Unauthorized');
   }
 

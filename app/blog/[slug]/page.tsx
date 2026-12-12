@@ -22,8 +22,8 @@ export async function generateMetadata({
     image,
   } = post.metadata;
   let ogImage = image
-    ? `https://leerob.io${image}`
-    : `https://leerob.io/og?title=${title}`;
+    ? `https://suhas-hoysala.github.io${image}`
+    : `https://suhas-hoysala.github.io/og?title=${encodeURIComponent(title)}`;
 
   return {
     title,
@@ -33,7 +33,7 @@ export async function generateMetadata({
       description,
       type: 'article',
       publishedTime,
-      url: `https://leerob.io/blog/${post.slug}`,
+      url: `https://suhas-hoysala.github.io/blog/${post.slug}`,
       images: [
         {
           url: ogImage,
@@ -102,12 +102,12 @@ export default function Blog({ params }) {
             dateModified: post.metadata.publishedAt,
             description: post.metadata.summary,
             image: post.metadata.image
-              ? `https://leerob.io${post.metadata.image}`
-              : `https://leerob.io/og?title=${post.metadata.title}`,
-            url: `https://leerob.io/blog/${post.slug}`,
+              ? `https://suhas-hoysala.github.io${post.metadata.image}`
+              : `https://suhas-hoysala.github.io/og?title=${encodeURIComponent(post.metadata.title)}`,
+            url: `https://suhas-hoysala.github.io/blog/${post.slug}`,
             author: {
               '@type': 'Person',
-              name: 'Lee Robinson',
+              name: 'Suhas Hoysala',
             },
           }),
         }}

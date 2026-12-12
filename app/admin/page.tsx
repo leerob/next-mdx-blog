@@ -8,7 +8,8 @@ export const metadata = {
 
 export default async function GuestbookPage() {
   let session = await auth();
-  if (session?.user?.email !== 'me@leerob.io') {
+  let ownerEmail = process.env.SITE_OWNER_EMAIL;
+  if (!ownerEmail || session?.user?.email !== ownerEmail) {
     redirect('/');
   }
 
