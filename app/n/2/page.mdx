@@ -1,13 +1,9 @@
 export const metadata = {
   title: '6 Sneaky JavaScript Patterns to Cut Boilerplate',
-  alternates: {
-    canonical: '/n/2',
-  },
+  description: 'Simplify JavaScript with optional chaining, WeakMap, AbortController, and Intl.',
 };
 
 # 6 Sneaky JavaScript Patterns to Cut Boilerplate
-
-<br />
 
 Micro-optimizations and quality-of-life hacks to keep your scripts lean, readable, and bug-resistant.
 
@@ -23,7 +19,7 @@ const theme = user && user.settings && user.settings.theme
 
 // New
 const theme = user?.settings?.theme ?? 'light';
-````
+```
 
 Fewer lines, same safety.
 
@@ -66,33 +62,18 @@ Results follow the object’s lifetime—GC does the cleanup.
 
 ---
 
-## 4. **Tagged Template Literals for Safe HTML**
+## 4. **Insert Text Safely with `textContent`**
 
-Prevent XSS without a third-party lib:
+When you want to display a string, let the browser treat it as text:
 
 ```js
-const escape = (strings, ...values) =>
-  strings.reduce(
-    (acc, str, i) =>
-      acc +
-      str +
-      (values[i]
-        ? String(values[i]).replace(/[&<>"']/g, (s) => ({
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#39;',
-          })[s])
-        : ''),
-    '',
-  );
-
 const name = '<script>alert(1)</script>';
-document.body.innerHTML = escape`<p>Hello, ${name}!</p>`;
+const greeting = document.createElement('p');
+greeting.textContent = `Hello, ${name}!`;
+document.body.append(greeting);
 ```
 
-Zero dependencies, maximum safety.
+The script tags appear as plain text.
 
 ---
 

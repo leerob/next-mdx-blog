@@ -1,29 +1,38 @@
 {
   "private": true,
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
+    "dev": "next dev",
+    "build": "next build",
     "start": "next start",
-    "delete": "rm -rf app/n"
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "playwright test"
   },
   "dependencies": {
-    "@next/mdx": "16.1.5",
-    "@tailwindcss/postcss": "^4.1.8",
-    "@types/mdx": "^2.0.13",
-    "@vercel/analytics": "^1.5.0",
-    "framer-motion": "^12.16.0",
-    "next": "16.4.1",
-    "postgres": "^3.4.7",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "sugar-high": "^0.9.3"
+    "@fontsource-variable/inter": "5.3.2",
+    "@next/mdx": "16.5.3",
+    "@pierre/highlights": "0.7.0",
+    "@vercel/analytics": "2.0.1",
+    "next": "16.5.3",
+    "postgres": "4.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@types/node": "^22.15.29",
-    "@types/react": "^19.1.6",
-    "@types/react-dom": "^19.1.6",
-    "postcss": "^8.5.18",
-    "tailwindcss": "^4.1.8",
-    "typescript": "^5.8.3"
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/mdx": "2.0.14",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "oxlint": "1.98.0",
+    "postcss": "8.5.35",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2"
   }
 }

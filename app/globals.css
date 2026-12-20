@@ -1,113 +1,93 @@
 @import 'tailwindcss';
 
-@theme {
-  --font-family-sans: 'Inter', sans-serif;
-}
+@layer base {
+  html {
+    color-scheme: light dark;
+    scrollbar-gutter: stable;
+  }
 
-:root {
-  --sh-class: #7aa2f7;
-  --sh-sign: #89ddff;
-  --sh-string: #9ece6a;
-  --sh-keyword: #bb9af7;
-  --sh-comment: #565f89;
-  --sh-jsxliterals: #7aa2f7;
-  --sh-property: #73daca;
-  --sh-entity: #e0af68;
-}
+  main {
+    overflow-wrap: anywhere;
+  }
 
-html {
-  min-width: 360px;
-  scrollbar-gutter: stable;
-}
+  h1, h2, h3, h4 {
+    @apply font-medium text-balance;
+  }
 
-body {
-  text-rendering: optimizeLegibility;
-}
+  h1 {
+    @apply text-2xl leading-tight;
+  }
 
-h1,
-h2,
-h3,
-h4 {
-  text-wrap: balance;
-}
+  h2, h3 {
+    @apply mt-8 mb-3 text-lg;
+  }
 
-pre {
-  background-color: #16161e;
-  border-radius: 0.5rem;
-  overflow-x: auto;
-  padding: 1rem;
-  margin: 1.5rem 0;
-  line-height: 1;
-}
+  p, blockquote, table {
+    @apply my-4;
+  }
 
-pre::-webkit-scrollbar {
-  display: none;
-}
+  p {
+    @apply leading-relaxed text-gray-800 dark:text-zinc-300;
+  }
 
-pre {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
+  em, strong {
+    @apply font-medium;
+  }
 
-code {
-  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
-  font-size: 14px;
-  padding: 0.2em 0.4em;
-  border-radius: 0.3em;
-  background-color: var(--color-gray-100);
-}
+  ul, ol {
+    @apply space-y-1 pl-5;
+  }
 
-pre code {
-  background-color: transparent;
-  padding: 0;
-  border: none;
-  font-size: 14px;
-  line-height: 1.5;
-}
+  ul { list-style: disc; }
+  ol { list-style: decimal; }
+  li { @apply pl-1; }
 
-pre code > span .sh__token--identifier {
-  color: white !important;
-}
+  a {
+    @apply underline decoration-current/35 underline-offset-4 hover:decoration-current;
+  }
 
-code:not(pre code) span {
-  font-weight: 500;
-  color: black !important;
-}
+  main a {
+    @apply text-blue-700 hover:text-blue-900 dark:text-blue-300 dark:hover:text-blue-200;
+  }
 
-@media (prefers-color-scheme: dark) {
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-blue-600 dark:outline-blue-300;
+  }
+
+  blockquote {
+    @apply border-l-3 border-gray-300 pl-4 dark:border-zinc-600;
+  }
+
+  hr {
+    @apply my-8 border-gray-200 dark:border-zinc-800;
+  }
+
+  table {
+    @apply block overflow-x-auto whitespace-nowrap text-left;
+  }
+
+  th, td {
+    @apply border-b border-gray-200 px-3 py-2 dark:border-zinc-800;
+  }
+
   code {
-    font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
-    font-size: 14px;
-    padding: 0.2em 0.4em;
-    border-radius: 0.3em;
-    background-color: var(--color-zinc-800);
+    @apply font-mono text-sm tracking-normal;
   }
 
-  code:not(pre code) span {
-    color: var(--color-zinc-100) !important;
+  :not(pre) > code {
+    @apply rounded bg-gray-100 px-1 py-0.5 dark:bg-zinc-800;
   }
-}
 
-pre code span {
-  font-weight: 500;
-}
+  pre {
+    @apply my-6 overflow-x-auto rounded-lg bg-[#16161e] p-4 leading-normal text-zinc-100;
+    color-scheme: dark;
+  }
 
-hr {
-  color: var(--color-gray-200);
-}
-
-/* Remove Safari input shadow on mobile */
-input[type='text'],
-input[type='email'] {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-}
-
-table {
-  display: block;
-  max-width: fit-content;
-  overflow-x: auto;
-  white-space: nowrap;
-  text-align: left;
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none;
+    }
+  }
 }

@@ -1,15 +1,18 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
-import { Analytics } from '@vercel/analytics/react';
+import localFont from 'next/font/local';
+import { ViewTransition } from 'react';
+import { Analytics } from '@vercel/analytics/next';
+import { siteUrl } from './site';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = localFont({
+  src: '../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+  weight: '100 900'
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://next-mdx-blog.vercel.app'),
-  alternates: {
-    canonical: '/'
-  },
+  metadataBase: siteUrl,
+  alternates: { canonical: './' },
   title: {
     default: 'John Smith',
     template: '%s | John Smith'
@@ -17,49 +20,37 @@ export const metadata: Metadata = {
   description: 'My portfolio, blog, and personal website.'
 };
 
-export default function RootLayout({
-  children
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`${inter.className}`}>
-      <body className="antialiased tracking-tight">
-        <div className="min-h-screen flex flex-col justify-between pt-0 md:pt-8 p-8 dark:bg-zinc-950 bg-white text-gray-900 dark:text-zinc-200">
-          <main className="max-w-[60ch] mx-auto w-full space-y-6">
+    <html lang="en" className={inter.className}>
+      <body className="flex min-h-dvh flex-col justify-between bg-white px-6 py-10 tracking-tight text-gray-900 antialiased sm:px-8 sm:py-16 dark:bg-zinc-950 dark:text-zinc-200">
+        <ViewTransition>
+          <main className="mx-auto w-full max-w-[60ch] min-w-0">
             {children}
           </main>
-          <Footer />
-          <Analytics />
-        </div>
+        </ViewTransition>
+        <Footer />
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );
 }
 
-function Footer() {
-  const links = [
-    { name: '@johnsmith', url: 'https://x.com/johnsmith' },
-    { name: 'youtube', url: 'https://www.youtube.com/@johnsmith' },
-    { name: 'linkedin', url: 'https://www.linkedin.com/in/johnsmith' },
-    { name: 'github', url: 'https://github.com/johnsmith' }
-  ];
+const links = [
+  { name: '@johnsmith', url: 'https://x.com/johnsmith' },
+  { name: 'youtube', url: 'https://www.youtube.com/@johnsmith' },
+  { name: 'linkedin', url: 'https://www.linkedin.com/in/johnsmith' },
+  { name: 'github', url: 'https://github.com/johnsmith' }
+];
 
+function Footer() {
   return (
-    <footer className="mt-12 text-center">
-      <div className="flex justify-center space-x-4 tracking-tight">
-        {links.map((link) => (
-          <a
-            key={link.name}
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 dark:text-gray-500 hover:text-blue-500 transition-colors duration-200"
-          >
-            {link.name}
-          </a>
-        ))}
-      </div>
+    <footer className="mt-12 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-gray-600 dark:text-zinc-400">
+      {links.map(({ name, url }) => (
+        <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+          {name}
+        </a>
+      ))}
     </footer>
   );
 }
