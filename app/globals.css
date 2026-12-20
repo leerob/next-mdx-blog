@@ -83,14 +83,6 @@
     color-scheme: dark;
   }
 
-  .sh-class, .sh-jsxliterals { color: #7aa2f7; }
-  .sh-sign { color: #89ddff; }
-  .sh-string { color: #9ece6a; }
-  .sh-keyword { color: #bb9af7; }
-  .sh-comment { color: #969dbd; }
-  .sh-property { color: #73daca; }
-  .sh-entity { color: #e0af68; }
-
   @media (prefers-reduced-motion: reduce) {
     ::view-transition-group(*),
     ::view-transition-old(*),

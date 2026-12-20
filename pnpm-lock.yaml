@@ -191,6 +191,9 @@ importers:
       '@next/mdx':
         specifier: 16.5.3
         version: 16.5.3
+      '@pierre/highlights':
+        specifier: 0.7.0
+        version: 0.7.0
       '@vercel/analytics':
         specifier: 2.0.1
         version: 2.0.1(next@16.5.3(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -206,9 +209,6 @@ importers:
       react-dom:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
-      sugar-high:
-        specifier: 2.8.0
-        version: 2.8.0
     devDependencies:
       '@axe-core/playwright':
         specifier: 4.14.1
@@ -703,6 +703,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@pierre/highlights@0.7.0':
+    resolution: {integrity: sha512-ALiK8nPxIRwgJbQonY4xNxIpakVidT9WYsYZ55JQVlI9jGGdpWB/tvllzseU1TMQTxfmJhOT2UISFz2agL2fEw==}
+
   '@playwright/test@1.66.1':
     resolution: {integrity: sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==}
     engines: {node: '>=20'}
@@ -1196,9 +1199,6 @@ packages:
       babel-plugin-macros:
         optional: true
 
-  sugar-high@2.8.0:
-    resolution: {integrity: sha512-tiuB19ISlqfAO0JiggnCuWhOC+IrB6Mh6bSTXY+BXQ42hGU8ArqSp+vNkC+lH0VrhyoW4c6dSJShbE94LOHoSg==}
-
   tailwindcss@4.3.5:
     resolution: {integrity: sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==}
 
@@ -1497,6 +1497,8 @@ snapshots:
 
   '@oxlint/binding-win32-x64-msvc@1.98.0':
     optional: true
+
+  '@pierre/highlights@0.7.0': {}
 
   '@playwright/test@1.66.1':
     dependencies:
@@ -1859,8 +1861,6 @@ snapshots:
     dependencies:
       client-only: 0.0.1
       react: 19.3.1
-
-  sugar-high@2.8.0: {}
 
   tailwindcss@4.3.5: {}
 

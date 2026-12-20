@@ -1,8 +1,7 @@
 import type { MDXComponents } from 'mdx/types';
 import Link from 'next/link';
-import { Fragment, type ComponentPropsWithoutRef } from 'react';
-import { parse } from 'sugar-high/core';
-import { lang, languages } from 'sugar-high/lang';
+import { codeToTokens, isSupportedLanguage, type Theme } from '@pierre/highlights';
+import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 
 function MdxLink({ href, children, ...props }: ComponentPropsWithoutRef<'a'>) {
   if (href?.startsWith('/') && !href.startsWith('//')) {
@@ -20,31 +19,44 @@ function MdxLink({ href, children, ...props }: ComponentPropsWithoutRef<'a'>) {
   return <a href={href} {...props}>{children}</a>;
 }
 
-function Code({ children, className, ...props }: ComponentPropsWithoutRef<'code'>) {
-  const fence = className?.match(/\blanguage-(\S+)/)?.[1];
-  const language = fence && lang(fence);
-  const preset = language && languages.find(({ id }) => id === language);
+const theme: Theme = {
+  name: 'Blog',
+  appearance: 'dark',
+  style: {
+    syntax: {
+      comment: '#969dbd',
+      keyword: '#bb9af7',
+      function: '#7aa2f7',
+      type: '#7aa2f7',
+      string: '#9ece6a',
+      property: '#73daca',
+      number: '#e0af68',
+      constant: '#e0af68',
+      tag: '#89ddff'
+    }
+  }
+};
 
-  if (!preset || typeof children !== 'string') {
+function Code({ children, className, ...props }: ComponentPropsWithoutRef<'code'>) {
+  const lang = className?.match(/\blanguage-(\S+)/)?.[1]?.toLowerCase();
+  if (!lang || !isSupportedLanguage(lang) || typeof children !== 'string') {
     return <code className={className} {...props}>{children}</code>;
   }
 
-  // Render tokens as text so React escapes HTML in code samples.
-  const { lines } = parse(children, preset.config);
-  return (
-    <code className={className} {...props}>
-      {lines.map(({ index, tokens }) => (
-        <Fragment key={index}>
-          {index > 0 ? '\n' : null}
-          {tokens.map(({ type, value }, i) =>
-            type === 'space' || type === 'identifier' ? value : (
-              <span className={`sh-${type}`} key={i}>{value}</span>
-            )
-          )}
-        </Fragment>
-      ))}
-    </code>
-  );
+  // Leave unstyled runs and line breaks as plain text. React escapes both.
+  const { tokens } = codeToTokens(children, { lang, theme });
+  const parts: ReactNode[] = [];
+  let cursor = 0;
+  for (const line of tokens) {
+    for (const { color, content, offset } of line) {
+      if (!color || !content.trim()) continue;
+      if (offset > cursor) parts.push(children.slice(cursor, offset));
+      parts.push(<span key={offset} style={{ color }}>{content}</span>);
+      cursor = offset + content.length;
+    }
+  }
+  parts.push(children.slice(cursor));
+  return <code className={className} {...props}>{parts}</code>;
 }
 
 function Table({ data }: { data: { headers: string[]; rows: string[][] } }) {

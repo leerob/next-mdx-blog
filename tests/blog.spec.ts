@@ -1,5 +1,21 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { useMDXComponents } from '../mdx-components';
+
+test('highlights code on the server without altering the source', async ({ page }) => {
+  const { code } = useMDXComponents();
+  const source = '// 🍍\nconst tag = "<script>alert(1)</script>";\n';
+  for (const className of ['language-js', 'language-unknown-example', undefined]) {
+    const html = renderToStaticMarkup(createElement(code, { className }, source));
+    await page.setContent(html);
+    expect(await page.locator('code').textContent()).toBe(source);
+    await expect(page.locator('script')).toHaveCount(0);
+    const colors = await page.locator('code span[style*="color"]').count();
+    expect(colors > 0).toBe(className === 'language-js');
+  }
+});
 
 test('serves security headers and a useful 404', async ({ page }) => {
   const response = await page.goto('/missing-page');

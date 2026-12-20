@@ -33,7 +33,7 @@ export const metadata = {
 Write Markdown and JSX here.
 ```
 
-The sitemap discovers notes under `app/n` automatically. Use language names on fenced code blocks, such as `js`, `css`, or `bash`. The [Rust MDX compiler](https://nextjs.org/docs/app/api-reference/config/next-config-js/mdxRs) is experimental and configured for GitHub-flavored Markdown. Only commit trusted MDX because it can run JavaScript.
+The sitemap discovers notes under `app/n` automatically. Use language names on fenced code blocks, such as `js`, `css`, or `bash`. [Pierre Highlights](https://diffs.com/highlights) runs on the server and renders colored tokens at build time. Inline code and unknown languages stay plain. The [Rust MDX compiler](https://nextjs.org/docs/app/api-reference/config/next-config-js/mdxRs) is experimental and configured for GitHub-flavored Markdown. Only commit trusted MDX because it can run JavaScript.
 
 ## Deploy
 
