@@ -1,13 +1,9 @@
 export const metadata = {
   title: '6 CSS Patterns to Cut Boilerplate',
-  alternates: {
-    canonical: '/n/3',
-  },
-}; 
+  description: 'Use modern CSS selectors, logical properties, container queries, and cascade layers.',
+};
 
 # 6 CSS Patterns to Cut Boilerplate
-
-<br />
 
 Micro-optimizations and quality-of-life hacks to keep your styles tight, maintainable, and future-proof.
 
@@ -21,7 +17,7 @@ Stop fighting cascade weight—wrap base rules in `:where()`:
   line-height: 1.2;
   margin: 0;
 }
-````
+```
 
 Selectors inside `:where()` weigh *0*, so your utility classes still win.
 
@@ -62,8 +58,13 @@ Parent-aware styling—finally native.
 Skip breakpoint soup; size to *context* instead of viewport:
 
 ```css
-.card {
+.card-wrapper {
   container-type: inline-size;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 
 @container (max-width: 350px) {

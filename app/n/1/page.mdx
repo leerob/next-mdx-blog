@@ -1,13 +1,9 @@
 export const metadata = {
   title: '5 Tiny CLI Tricks You (Probably) Didn’t Know',
-  alternates: {
-    canonical: '/n/1',
-  },
+  description: 'Search shell history and Git commits, format JSON, share a local demo, and time commands.',
 };
 
 # 5 Tiny CLI Tricks You (Probably) Didn’t Know
-
-<br />
 
 A lightning-round of command-line nuggets to level-up your dev workflow.
 
@@ -17,9 +13,9 @@ Fish out that elusive command you ran last Tuesday:
 
 ```bash
 history | grep docker | fzf
-````
+```
 
-Hit **Enter** and it pastes right back to your prompt like magic.
+Hit **Enter** to print the selected line.
 
 ---
 
@@ -35,7 +31,7 @@ git log -S"resizeObserver" --oneline -- src/components/Layout.tsx
 
 ## 3. **JSON-pretty print … with zero dependencies**
 
-Mac & Linux already ship with `python3`:
+If you have `python3` installed:
 
 ```bash
 cat response.json | python3 -m json.tool | less
@@ -51,7 +47,7 @@ Need to expose `localhost:3000`? Use SSH—no ngrok token needed.
 ssh -R 80:localhost:3000 ssh.localhost.run
 ```
 
-Now share the generated URL on Slack and watch eyebrows rise.
+The generated URL is public. Only share a demo with public data, and close the tunnel when you finish.
 
 ---
 
